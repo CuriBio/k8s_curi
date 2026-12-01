@@ -833,7 +833,7 @@ export default function UploadForm() {
       formData.append("file", file);
 
       let uploadPostRes = null;
-      for (const attemptNum = 1; attemptNum <= 5; attemptNum++) {
+      for (let attemptNum = 1; attemptNum <= 5; attemptNum++) {
         try {
           uploadPostRes = await fetch(uploadDetails.url, {
             method: "POST",
@@ -934,7 +934,7 @@ export default function UploadForm() {
       const uploadParts = [];
       let chunkStart = 0;
       let prevRefreshTimestamp = Date.now();
-      for (const partIdx = 0; partIdx < urls.length; partIdx++) {
+      for (let partIdx = 0; partIdx < urls.length; partIdx++) {
         // Nothing else in the browser will trigger a refresh while this upload is in progress, so periodically check if the tokens need to be refreshed
         const millisSincePrevUpload = Date.now() - prevRefreshTimestamp;
         const minsSincePrevUpload = millisSincePrevUpload / (1000 * 60);
@@ -950,7 +950,7 @@ export default function UploadForm() {
         let chunkEnd = Math.min(file.size, chunkStart + MULTIPART_UPLOAD_CHUNK_SIZE);
 
         let uploadPartRes = null;
-        for (const attemptNum = 1; attemptNum <= 200; attemptNum++) {
+        for (let attemptNum = 1; attemptNum <= 200; attemptNum++) {
           try {
             uploadPartRes = await fetch(urls[partIdx], {
               method: "PUT",

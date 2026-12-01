@@ -235,7 +235,7 @@ const getMinP3dVersionForProduct = (productType) => {
 
 const formatP3dJob = (job, selectedJobs, accountId) => {
   try {
-    const { id, upload_id, created_at, object_key, status, meta, user_id } = job;
+    let { id, upload_id, created_at, object_key, status, meta, user_id } = job;
     const analyzedFile = object_key?.split("/").slice(-1) || "";
     const isChecked = Object.keys(selectedJobs).includes(id);
     const parsedMeta = (typeof meta === "string" ? JSON.parse(meta) : meta) || {};
