@@ -518,7 +518,7 @@ spec:
       nodeSelector:
         group: argo
       script:
-        image: node:16.17.0
+        image: node:26-bookworm
         env:
           - name: AWS_ACCESS_KEY_ID
             valueFrom:

@@ -317,7 +317,7 @@ export default function InteractiveWaveformModal({
 
   const [selectedWell, setSelectedWell] = useState("A1");
 
-  const [originalAnalysisData, setOriginalAnalysisData] = useState({}); // original waveforms and peaks/valleys for each well from GET request, unedited
+  let [originalAnalysisData, setOriginalAnalysisData] = useState({}); // original waveforms and peaks/valleys for each well from GET request, unedited
   const wellWaveformData =
     originalAnalysisData.coordinates && originalAnalysisData.coordinates[selectedWell]
       ? originalAnalysisData.coordinates[selectedWell]
@@ -330,7 +330,7 @@ export default function InteractiveWaveformModal({
     min: null,
     max: null,
   });
-  const [customAnalysisSettings, setCustomAnalysisSettings] = useState({});
+  let [customAnalysisSettings, setCustomAnalysisSettings] = useState({});
   // This only exists as a convenience for passing data down to WaveformGraph. It's a copy of customAnalysisSettings with only the data relevant for the selected well
   const [customAnalysisSettingsForWell, setCustomAnalysisSettingsForWell] = useState();
   // TODO could probably combine customAnalysisSettingsChanges and changelog
