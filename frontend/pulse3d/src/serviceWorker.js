@@ -3,9 +3,8 @@
 // need to be included in any build steps, just the compiled webpack output
 
 import jwtDecode from "jwt-decode";
+import JSZip from "jszip";
 import { Mutex } from "async-mutex";
-const AdmZip = require("adm-zip");
-const arrayBufferToBuffer = require("arraybuffer-to-buffer");
 
 /* Global state of SW */
 const refreshMutex = new Mutex();
@@ -348,9 +347,12 @@ const getWaveformDataFromS3 = async (res) => {
 };
 
 const _unzip = async (res) => {
-  const zip = new AdmZip(arrayBufferToBuffer(await res.arrayBuffer()));
-  const buf = zip.readFile("tissue_waveforms.parquet");
-  return buf;
+  const zip = await JSZip.loadAsync(await res.arrayBuffer());
+  const entry = zip.file("tissue_waveforms.parquet");
+  if (!entry) {
+    throw new Error("tissue_waveforms.parquet was not found in the zip file");
+  }
+  return entry.async("uint8array");
 };
 
 /* Event listeners of SW */
