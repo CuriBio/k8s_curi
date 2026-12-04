@@ -9,8 +9,11 @@ npm i
 npm run dev
 ```
 
-Node version used:
-Node==17.6.0
+Node version: 26 (LTS), enforced by `engines` in package.json via `check-engines.js`.
+
+```bash
+nvm install 26 && nvm use 26
+```
 
 E2E testing: (two terminals)
 
@@ -34,5 +37,7 @@ Generate static files: (/out)
 
 ```bash
 npm run export:prod
-npm run export:test
+npm run export:modl
 ```
+
+The static export is configured with `output: "export"` in next.config.js (the `next export` command was removed in Next 14).

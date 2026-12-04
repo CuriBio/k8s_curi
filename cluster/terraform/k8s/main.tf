@@ -289,12 +289,15 @@ module "eks" {
   custom_oidc_thumbprints        = [data.external.thumbprint.result.thumbprint]
 
   eks_managed_node_groups = var.node_groups
-  eks_managed_node_group_defaults = {
-    tags = {
-      "k8s.io/cluster-autoscaler/${var.cluster_name}" = "owned"
-      "k8s.io/cluster-autoscaler/enabled"             = "True"
-    }
-  }
+  eks_managed_node_group_defaults = merge(
+    {
+      tags = {
+        "k8s.io/cluster-autoscaler/${var.cluster_name}" = "owned"
+        "k8s.io/cluster-autoscaler/enabled"             = "True"
+      }
+    },
+    var.node_group_version == null ? {} : { cluster_version = var.node_group_version }
+  )
 
   node_security_group_additional_rules = {
     ingress_sealed_secrets = {

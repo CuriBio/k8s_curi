@@ -30,6 +30,11 @@ variable "kube_proxy_addon_version" {
   type = string
 }
 
+variable "node_group_version" {
+  type    = string
+  default = null
+}
+
 variable "node_groups" {
   type = map(any)
 }

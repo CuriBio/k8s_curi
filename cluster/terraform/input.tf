@@ -47,6 +47,11 @@ variable "kube_proxy_addon_version" {
   default = "v1.33.5-eksbuild.2"
 }
 
+variable "node_group_version" {
+  type    = string
+  default = null
+}
+
 variable "cluster_accounts" {
   default = []
   type    = list(string)

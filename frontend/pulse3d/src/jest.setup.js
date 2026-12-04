@@ -1,5 +1,19 @@
 import "@testing-library/jest-dom/extend-expect";
 
+// Next 13+ needs a page-level tests a stub router.
+jest.mock("next/router", () => ({
+  useRouter: () => ({
+    push: jest.fn(),
+    replace: jest.fn(),
+    prefetch: jest.fn(() => Promise.resolve()),
+    pathname: "/",
+    route: "/",
+    asPath: "/",
+    query: {},
+    events: { on: jest.fn(), off: jest.fn(), emit: jest.fn() },
+  }),
+}));
+
 class Worker {
   constructor(stringUrl) {
     this.url = stringUrl;
