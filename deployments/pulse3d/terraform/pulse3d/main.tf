@@ -1,7 +1,7 @@
 locals {
   allowed_origins = {
     test = ["https://dashboard.curibio-test.com", "http://localhost:3000"]
-    modl = ["https://dashboard.curibio-modl.com"]
+    modl = ["https://dashboard.curibio-modl.com", "http://localhost:3000"]
     prod = ["https://dashboard.curibio.com"]
   }
 }
