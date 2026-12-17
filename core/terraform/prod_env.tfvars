@@ -22,3 +22,6 @@ cluster_vpc = {
     "us-east-2c",
   ]
 }
+
+#sumologic
+name_prefix = "prod-sumo"
