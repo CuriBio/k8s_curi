@@ -65,6 +65,16 @@ spec:
               secretKeyRef:
                 name: github-access-token
                 key: token
+          - name: SUMOLOGIC_ACCESSID
+            valueFrom:
+              secretKeyRef:
+                name: sumologic
+                key: accessid
+          - name: SUMOLOGIC_ACCESSKEY
+            valueFrom:
+              secretKeyRef:
+                name: sumologic
+                key: accesskey
         volumeMounts:
           - name: workdir
             mountPath: /tmp/git
@@ -139,6 +149,17 @@ spec:
       script:
         image: 245339368379.dkr.ecr.us-east-2.amazonaws.com/builder
         workingDir: /tmp/git/k8s_curi
+        env:
+          - name: SUMOLOGIC_ACCESSID
+            valueFrom:
+              secretKeyRef:
+                name: sumologic
+                key: accessid
+          - name: SUMOLOGIC_ACCESSKEY
+            valueFrom:
+              secretKeyRef:
+                name: sumologic
+                key: accesskey
         volumeMounts:
           - name: workdir
             mountPath: /tmp/git
