@@ -30,6 +30,8 @@ variable "cluster_env" {
 
 variable "cluster_tags" {}
 
+# Kubernetes version upgrades are done through the AWS console, one minor version at a time.
+# Afterwards, set these per cluster in <cluster>_env.tfvars to match.
 variable "cluster_version" {
   type    = string
   default = "1.33"
