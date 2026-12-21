@@ -61,13 +61,3 @@ module "alb_waf" {
     },
   ]
 }
-
-module "sumologic" {
-  source = "./sumologic"
-
-  environment = var.environment
-  name_prefix = "${var.environment}-sumo"
-
-  cloudtrail_category = "${var.environment}/aws/cloudtrail"
-  guardduty_category  = "${var.environment}/aws/guardduty"
-}

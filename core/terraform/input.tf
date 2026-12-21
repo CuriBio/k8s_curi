@@ -39,9 +39,3 @@ variable "alb_arn" {
   description = "ARN of the ALB to attach the REGIONAL Web ACL to. CONFIGURE."
   type        = string
 }
-
-#sumologic
-variable "name_prefix" {
-  description = "Sumologic name prefix value"
-  type        = string
-}

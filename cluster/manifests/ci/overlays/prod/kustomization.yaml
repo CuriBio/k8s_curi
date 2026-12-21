@@ -8,4 +8,3 @@ resources:
   - templates/prod-run-terraform-template.yaml
   - prod_pr_merge_sensor.yaml
   - prod_pr_open_sensor.yaml
-  - prod-sumologic.yaml
