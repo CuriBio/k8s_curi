@@ -3,18 +3,19 @@ kind: Kustomization
 
 namespace: argo
 resources:
-- ../../base
-- modl-github-pr-merge.yaml
-- modl-github-pr-open.yaml
-- templates/modl-build-container-template.yaml
-- templates/modl-run-terraform-template.yaml
+  - ../../base
+  - modl-github-pr-merge.yaml
+  - modl-github-pr-open.yaml
+  - modl-sumologic.yaml
+  - templates/modl-build-container-template.yaml
+  - templates/modl-run-terraform-template.yaml
 
 patches:
-- patch: |-
-    - op: replace
-      path: /metadata/annotations/eks.amazonaws.com~1role-arn
-      value: arn:aws:iam::725604423866:role/modl-v2-workflow-pods-iam-role01
-  target:
-    kind: ServiceAccount
-    name: argo-workflows-sa
-    version: v1
+  - patch: |-
+      - op: replace
+        path: /metadata/annotations/eks.amazonaws.com~1role-arn
+        value: arn:aws:iam::725604423866:role/modl-v2-workflow-pods-iam-role01
+    target:
+      kind: ServiceAccount
+      name: argo-workflows-sa
+      version: v1
