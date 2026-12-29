@@ -9,6 +9,11 @@ variable "environment" {
   type        = string
 }
 
+variable "eks_cluster_name" {
+  description = "eks cluster name"
+  type        = string
+}
+
 # aurora_database inputs
 variable "aurora_database_name" {
   description = "Aurora database name"
@@ -44,4 +49,14 @@ variable "alb_arn" {
 variable "name_prefix" {
   description = "Sumologic name prefix value"
   type        = string
+}
+
+variable "sumo_access_id" {
+  type      = string
+  sensitive = true
+}
+
+variable "sumo_access_key" {
+  type      = string
+  sensitive = true
 }
