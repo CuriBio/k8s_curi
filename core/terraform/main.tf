@@ -63,11 +63,15 @@ module "alb_waf" {
 }
 
 module "sumologic" {
-  source = "./sumologic"
+  source = "./sumo"
 
   environment = var.environment
   name_prefix = "${var.environment}-sumo"
+  eks_cluster_name = var.eks_cluster_name
 
   cloudtrail_category = "${var.environment}/aws/cloudtrail"
   guardduty_category  = "${var.environment}/aws/guardduty"
+
+  sumo_access_id = var.sumo_access_id
+  sumo_access_key = var.sumo_access_key
 }

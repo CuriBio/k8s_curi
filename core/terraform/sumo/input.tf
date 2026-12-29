@@ -41,3 +41,18 @@ variable "guardduty_category" {
   description = "Guard Duty category"
   type        = string
 }
+
+variable "eks_cluster_name" {
+  description = "Cluster name"
+  type        = string
+}
+
+variable "sumo_access_id" {
+  type      = string
+  sensitive = true
+}
+
+variable "sumo_access_key" {
+  type      = string
+  sensitive = true
+}

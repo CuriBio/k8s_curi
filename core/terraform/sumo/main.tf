@@ -11,6 +11,11 @@ terraform {
         source = "SumoLogic/sumologic"
         version = ">= 3.5.1"
     }
+
+    helm = {
+      source  = "hashicorp/helm"
+      version = "~> 3.0"
+    }
   }
 }
 
@@ -284,4 +289,52 @@ resource "aws_cloudwatch_event_target" "guardduty_to_sumo" {
 
   # Send only the finding, matching the format Sumo's GuardDuty app parses
   input_path = "$.detail"
+}
+
+data "aws_eks_cluster" "main" {
+  name = var.eks_cluster_name
+}
+
+data "aws_eks_cluster_auth" "main" {
+  name = var.eks_cluster_name
+}
+
+provider "helm" {
+  kubernetes = {   # helm provider 3.x syntax; 2.x uses a kubernetes { } block
+    host                   = data.aws_eks_cluster.main.endpoint
+    cluster_ca_certificate = base64decode(data.aws_eks_cluster.main.certificate_authority[0].data)
+    token                  = data.aws_eks_cluster_auth.main.token
+  }
+}
+
+resource "helm_release" "sumologic" {
+  name             = "sumologic"
+  repository       = "https://sumologic.github.io/sumologic-kubernetes-collection"
+  chart            = "sumologic"
+  version          = "6.7.0"   # pin the current
+  namespace        = "sumologic"
+  create_namespace = true
+
+  values = [yamlencode({
+    sumologic = {
+      clusterName = "${var.name_prefix}-eks"
+      endpoint    = "https://api.us2.sumologic.com/api/"
+      sourcelessModeAck = true
+      metrics     = { 
+        enabled = false # logs only, to start
+        collector = {
+          otelcol = {
+            singleLayerPipeline = {
+              migrationDocAcknowledged = true
+            }
+          }
+        }
+      }
+    }
+  })]
+
+  set_sensitive = [
+    { name = "sumologic.accessId",  value = var.sumo_access_id },
+    { name = "sumologic.accessKey", value = var.sumo_access_key },
+  ]
 }
